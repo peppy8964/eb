@@ -1,0 +1,83 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Wiseman AI Launcher",
+  "version": "4.0.0",
+  "identifier": "hk.edu.keilong.wiseman-ai-launcher",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Wiseman AI Launcher",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 980,
+        "minHeight": 680,
+        "decorations": false,
+        "transparent": false,
+        "resizable": true,
+        "center": true,
+        "label": "main"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "English",
+          "SimpChinese",
+          "TradChinese"
+        ],
+        "displayLanguageSelector": false,
+        "installerIcon": "icons/icon.ico",
+        "headerImage": "nsis/header.bmp",
+        "sidebarImage": "nsis/sidebar.bmp",
+        "compression": "lzma",
+        "startMenuFolder": "Wiseman AI Launcher",
+        "installerHooks": "windows/hooks.nsi"
+      }
+    },
+    "resources": {
+      "engine/run_ultrafast.py": "engine/run_ultrafast.py",
+      "engine/tauri_bridge.py": "engine/tauri_bridge.py",
+      "engine/embedded_audio.py": "engine/embedded_audio.py",
+      "engine/video_extraction.py": "engine/video_extraction.py",
+      "engine/page_state_helpers.py": "engine/page_state_helpers.py",
+      "engine/runtime_formatting.py": "engine/runtime_formatting.py",
+      "engine/hardware.py": "engine/hardware.py",
+      "engine/diagnostics.py": "engine/diagnostics.py",
+      "engine/memory_manager.py": "engine/memory_manager.py",
+      "engine/ai_inference.py": "engine/ai_inference.py",
+      "engine/phase1_compat.py": "engine/phase1_compat.py",
+      "engine/browser_manager.py": "engine/browser_manager.py",
+      "engine/screenshot_manager.py": "engine/screenshot_manager.py",
+      "engine/browser_interactions.py": "engine/browser_interactions.py",
+      "engine/page_observer.py": "engine/page_observer.py",
+      "engine/decision_engine.py": "engine/decision_engine.py",
+      "engine/action_executor.py": "engine/action_executor.py",
+      "engine/lms_auth.py": "engine/lms_auth.py",
+      "engine/lesson_completion.py": "engine/lesson_completion.py",
+      "engine/page_export.py": "engine/page_export.py",
+      "engine/lesson_navigation.py": "engine/lesson_navigation.py"
+    }
+  }
+}

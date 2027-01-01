@@ -1,0 +1,1 @@
+Removed obsolete uBlock Lite status call that raised NameError inside bound browser_manager.ensure_isolated_chrome. Native ad filter remains scoped to temporary YouTube tab. No lesson navigation changes.
